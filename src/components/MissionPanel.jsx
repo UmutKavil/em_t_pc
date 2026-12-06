@@ -3,21 +3,24 @@ import { useState } from "react";
 const missions = [
   {
     id: 1,
-    title: "Hedef sunucuyu keşfet",
-    description: "DVWA laboratuvarındaki canlı hedefi Nmap ile keşfet.",
-    hint: "nmap -sV <hedef-ip>",
+    title: "Temel terminal kullanımını öğren",
+    description: "ls ile dizin içeriğini ve pwd ile mevcut konumu göster.",
+    hint: "pwd && ls",
+    flag: "FLAG{ls_pwd}",
   },
   {
     id: 2,
-    title: "Açık bir port bul",
-    description: "Nmap çıktısını incele ve FTP veya HTTP gibi açık bir servis belirle.",
-    hint: "nmap -p 21,80,445 -sV <hedef-ip>",
+    title: "Dosya oluştur ve dosyayı oku",
+    description: "echo ile dosya oluştur, cat ile dosya içeriğini görüntüle.",
+    hint: "echo 'em_t_pc' > görev.txt && cat görev.txt",
+    flag: "FLAG{echo_cat}",
   },
   {
     id: 3,
-    title: "Zafiyeti sömür ve bayrağı yakala",
-    description: "DVWA'ya bağlantı kur, zafiyeti araştır ve bayrağı terminale doğrula.",
-    hint: "Görev bayrağını Rust doğrulama komutuyla gönder: FLAG{dvwa_saldiri}",
+    title: "Ağdaki portları tara",
+    description: "Nmap kullanarak hedef laboratuvardaki açık portları keşfet.",
+    hint: "nmap -sV <hedef-ip>",
+    flag: "FLAG{nmap}",
   },
 ];
 
@@ -49,7 +52,10 @@ export default function MissionPanel({ completedMissions = [], targetInfo }) {
                 <h3>{mission.title}</h3>
                 <p>{mission.description}</p>
                 {openHint === mission.id && (
-                  <code className="mission-hint">{mission.hint}</code>
+                  <div className="mission-hint">
+                    <code>{mission.hint}</code>
+                    <code>Bayrak: {mission.flag}</code>
+                  </div>
                 )}
               </div>
               <button

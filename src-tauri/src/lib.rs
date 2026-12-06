@@ -373,9 +373,9 @@ fn verify_student_flag(
 ) -> Result<TaskCompletedPayload, String> {
     let flag = flag.trim();
     let (mission_id, points) = match flag {
-        "FLAG{nmap_tarama}" => (1, 100),
-        "FLAG{acik_port}" => (2, 100),
-        "FLAG{dvwa_saldiri}" => (3, 200),
+        "FLAG{ls_pwd}" => (1, 100),
+        "FLAG{echo_cat}" => (2, 100),
+        "FLAG{nmap}" => (3, 100),
         _ => return Err("Bayrak doğrulanamadı.".to_string()),
     };
 

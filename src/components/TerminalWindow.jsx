@@ -41,6 +41,18 @@ export default function TerminalWindow() {
     terminal.writeln("");
     terminal.write("\x1b[1;32m➜\x1b[0m \x1b[1;34m~\x1b[0m $ ");
 
+    if (title.includes("Öğrenci")) {
+      invoke("start_kali_container")
+        .then((message) => {
+          terminal.writeln(`\x1b[1;36m${message}\x1b[0m`);
+          terminal.write("\x1b[1;32m➜\x1b[0m \x1b[1;34mKali\x1b[0m $ ");
+        })
+        .catch((error) => {
+          terminal.writeln(`\x1b[1;31mDocker hatası:\x1b[0m ${String(error)}`);
+          terminal.write("\x1b[1;32m➜\x1b[0m \x1b[1;34m~\x1b[0m $ ");
+        });
+    }
+
     const disposable = terminal.onData(async (data) => {
       if (running) return;
 
@@ -68,7 +80,9 @@ export default function TerminalWindow() {
 
         running = true;
         try {
-          const result = await invoke("execute_terminal_command", { command });
+          const result = title.includes("Öğrenci")
+            ? await invoke("execute_container_command", { command })
+            : await invoke("execute_terminal_command", { command });
           if (result.output) {
             terminal.write(result.output.replace(/\n/g, "\r\n"));
             if (!result.output.endsWith("\n")) terminal.write("\r\n");
